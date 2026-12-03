@@ -45,10 +45,10 @@
   },
   "overrides": {
     "@graphql-markdown/types": "1.19.0",
-    "@graphql-markdown/utils": "^1.14.4",
-    "@graphql-markdown/logger": "1.1.6",
+    "@graphql-markdown/utils": "^1.14.5",
+    "@graphql-markdown/logger": "1.1.7",
     "@graphql-markdown/graphql": "$@graphql-markdown/graphql",
-    "@graphql-markdown/helpers": "1.2.7",
+    "@graphql-markdown/helpers": "1.2.8",
     "@graphql-markdown/printer-legacy": "$@graphql-markdown/printer-legacy",
     "@catppuccin/starlight": {
       "@astrojs/starlight": "$@astrojs/starlight"
