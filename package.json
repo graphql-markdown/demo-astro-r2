@@ -36,7 +36,7 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@argos-ci/playwright": "^7.10.3",
+    "@argos-ci/playwright": "^8.0.3",
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.1",
     "serve": "^14.2.8",
