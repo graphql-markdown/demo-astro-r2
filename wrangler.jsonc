@@ -1,17 +1,16 @@
+// Read by `getPlatformProxy()` and `wrangler types` only. The deployed Worker is
+// configured in cloudflare.config.ts; keep the bucket name in sync with it.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "demo-astro-r2",
   "compatibility_date": "2026-08-28",
   "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "directory": "./dist/client"
-  },
   // The generated documentation lives here rather than on disk: `npm run doc`
-  // writes to this bucket through the output adapter, and the Worker reads
-  // pages back out of it at request time.
+  // writes to this bucket through the output adapter, and the build reads the
+  // pages back out of it through the content loader.
   //
   // Locally this is Wrangler's R2 emulation, persisted under .wrangler/state,
-  // which is why generation and `wrangler dev` see the same bucket without a
+  // which is why generation and the build see the same bucket without a
   // Cloudflare account.
   "r2_buckets": [
     {
@@ -19,9 +18,6 @@
       "bucket_name": "graphql-markdown-demo-docs"
     }
   ],
-  "observability": {
-    "enabled": true
-  },
   "env": {
     // Same binding against the real bucket. Generation targets it with
     // WRANGLER_ENV=remote (see graphql.config.ts), which is what CI uses;

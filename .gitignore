@@ -17,6 +17,7 @@ pnpm-debug.log*
 .env.production
 
 # cloudflare
+.cloudflare/
 .wrangler/
 
 # macOS-specific files

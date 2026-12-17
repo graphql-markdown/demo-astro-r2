@@ -15,8 +15,8 @@ export default defineConfig({
   }),
   // Every page is prerendered from the bucket and nothing here uses sessions.
   // Left on, @astrojs/cloudflare wires up its default KV session driver on
-  // every build, which expects a `SESSION` KV binding wrangler.jsonc does not
-  // declare.
+  // every build, which expects a `SESSION` KV binding cloudflare.config.ts
+  // does not declare.
   session: false,
   // satteri's browser binding unconditionally imports its wasm32-wasi
   // fallback, which npm never installs (its package.json pins cpu:
