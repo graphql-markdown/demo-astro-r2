@@ -21,7 +21,7 @@
     "test:visual": "playwright test"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/starlight": "^0.43.3",
     "@catppuccin/starlight": "^2.1.0",
     "@graphql-markdown/cli": "^1.4.0",
