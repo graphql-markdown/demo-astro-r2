@@ -31,7 +31,7 @@ export default defineConfig({
   webServer: {
     // Static output of `npm run build`; generate the docs and build before
     // running tests. `base` is unset, so the site is served from the root.
-    command: `npx serve -l ${port} dist/client`,
+    command: `npx serve -l ${port} .cloudflare/output/v1/workers/default/assets`,
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     env: { NO_UPDATE_CHECK: "1" },

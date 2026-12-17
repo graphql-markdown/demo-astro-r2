@@ -72,9 +72,10 @@ Playwright; CI (`.github/workflows/visual.yml`) uploads them to Argos.
 │   ├── generate-docs.ts           # runs the generator, then releases the binding
 │   └── verify-docs.ts             # asserts the bucket actually holds the pages
 ├── tests/visual/site.spec.ts      # Playwright + Argos screenshots
-├── playwright.config.ts           # serves dist/client on VISUAL_PORT (4173)
+├── playwright.config.ts           # serves the build on VISUAL_PORT (4173)
 ├── package.json
-└── wrangler.jsonc                 # the DOCS R2 binding
+├── cloudflare.config.ts           # the deployed Worker
+└── wrangler.jsonc                 # the DOCS R2 binding, for Node (generation and build)
 ```
 
 ### How the pieces fit
@@ -178,8 +179,8 @@ All commands are run from the root of the project, from a terminal:
 | `npm run doc:verify`| Checks that the bucket actually holds a complete set of pages |
 | `npm run check`     | Regenerates binding types and type-checks the project        |
 | `npm run dev`       | Starts the Astro dev server at `localhost:4321`              |
-| `npm run build`     | Builds the Worker to `./dist/`                               |
-| `npm run preview`   | Serves the built Worker locally with Wrangler                |
+| `npm run build`     | Builds the Worker to `./.cloudflare/output/`                 |
+| `npm run preview`   | Serves the built Worker locally                              |
 | `npm run deploy`    | Builds and deploys to Cloudflare Workers                     |
 
 ## 🏎️ Running the demo locally
@@ -234,8 +235,8 @@ is missing. It supplies the default renderers even when no `formatter` is set.
 **`gqlmd graphql-to-doc` never exits.** Expected — use `npm run doc`, which
 releases the R2 binding once generation is done. See above.
 
-**The bucket looks stale.** `npm run doc` and `wrangler dev` share
-`.wrangler/state`; stop the dev server, regenerate, then start it again.
+**The bucket looks stale.** Pages are read from `.wrangler/state` when the dev
+server starts or the site builds; regenerate, then restart or rebuild.
 
 ### Using a real bucket
 
@@ -259,8 +260,14 @@ Leave `WRANGLER_ENV` unset and everything stays local.
 
 ## ☁️ Deploying
 
+The Worker is configured in `cloudflare.config.ts` and deployed with Cloudflare's
+`cf` CLI. Wrangler is still needed to generate and build: `getPlatformProxy()`,
+which gives Node the R2 binding, reads `wrangler.jsonc` and has no `cf`
+equivalent. Both files name the bucket, so change it in both.
+
 ```bash
 npx wrangler login
+npx cf auth login
 WRANGLER_ENV=remote npm run doc   # populate the bucket
 WRANGLER_ENV=remote npm run deploy
 ```

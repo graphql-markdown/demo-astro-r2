@@ -9,9 +9,9 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node -e \"require('node:fs').cpSync('.markdown-copies','dist/client',{recursive:true})\"",
-    "preview": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy",
+    "build": "astro build && node -e \"require('node:fs').cpSync('.markdown-copies','.cloudflare/output/v1/workers/default/assets',{recursive:true})\"",
+    "preview": "astro preview",
+    "deploy": "npm run build && cf deploy --prebuilt",
     "astro": "astro",
     "doc": "node scripts/generate-docs.ts && node scripts/generate-copies.ts",
     "doc:force": "node scripts/generate-docs.ts --force && node scripts/generate-copies.ts",
@@ -21,7 +21,7 @@
     "test:visual": "playwright test"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/starlight": "^0.43.3",
     "@catppuccin/starlight": "^2.1.0",
     "@graphql-markdown/cli": "^1.4.0",
@@ -39,6 +39,7 @@
     "@argos-ci/playwright": "^8.0.3",
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.0",
+    "cf": "^1.1.0",
     "serve": "^14.2.8",
     "typescript": "^5.9.3",
     "wrangler": "^4.173.1"
