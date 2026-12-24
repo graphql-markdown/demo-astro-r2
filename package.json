@@ -31,7 +31,7 @@
     "@graphql-markdown/graphql": "^1.4.3",
     "@graphql-markdown/printer-legacy": "^1.21.4",
     "@graphql-tools/url-loader": "^10.2.0",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "astro-breadcrumbs": "^3.4.2",
     "sharp": "^0.35.6"
   },
@@ -42,7 +42,7 @@
     "cf": "^1.2.0",
     "serve": "^14.2.8",
     "typescript": "^5.9.3",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.0"
   },
   "overrides": {
     "@graphql-markdown/types": "1.20.0",
