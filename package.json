@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
-    "@astrojs/starlight": "^0.43.3",
+    "@astrojs/starlight": "^0.43.4",
     "@catppuccin/starlight": "^2.1.0",
     "@graphql-markdown/cli": "^1.4.0",
     "@graphql-markdown/core": "^1.28.0",
@@ -36,10 +36,10 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@argos-ci/playwright": "^8.3.1",
+    "@argos-ci/playwright": "^8.3.2",
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.1",
-    "cf": "^1.2.0",
+    "cf": "^1.4.0",
     "serve": "^14.2.8",
     "typescript": "^5.9.3",
     "wrangler": "^4.176.0"
